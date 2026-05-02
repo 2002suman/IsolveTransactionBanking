@@ -1,0 +1,287 @@
+{
+  "info": {
+    "name": "Transaction Banking System API",
+    "description": "Complete API collection for Transaction Banking System with Stored Procedures",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/customers",
+              "host": ["{{base_url}}"],
+              "path": ["api", "customers"]
+            },
+            "description": "Retrieve all customers from the system"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer by Account",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/customers/ACC001",
+              "host": ["{{base_url}}"],
+              "path": ["api", "customers", "ACC001"]
+            },
+            "description": "Get a specific customer by account number"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"New Customer\",\n  \"accountNumber\": \"ACC999\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/customers",
+              "host": ["{{base_url}}"],
+              "path": ["api", "customers"]
+            },
+            "description": "Create a new customer"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Updated Name\",\n  \"kycStatus\": \"Verified\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/customers/ACC001",
+              "host": ["{{base_url}}"],
+              "path": ["api", "customers", "ACC001"]
+            },
+            "description": "Update customer information and KYC status"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Customer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/customers/ACC001",
+              "host": ["{{base_url}}"],
+              "path": ["api", "customers", "ACC001"]
+            },
+            "description": "Delete a customer (only if no transactions exist)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Get All Transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/transactions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "transactions"]
+            },
+            "description": "Retrieve all transactions"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Transactions by Account",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/transactions/account/ACC001",
+              "host": ["{{base_url}}"],
+              "path": ["api", "transactions", "account", "ACC001"]
+            },
+            "description": "Get all transactions for a specific account"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Transaction by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/transactions/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "transactions", "1"]
+            },
+            "description": "Get a specific transaction by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Process Credit Transaction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"ACC001\",\n  \"amount\": 10000.00,\n  \"transactionType\": \"Credit\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/transactions/process",
+              "host": ["{{base_url}}"],
+              "path": ["api", "transactions", "process"]
+            },
+            "description": "Process a credit transaction (add money to account)"
+          },
+          "response": []
+        },
+        {
+          "name": "Process Debit Transaction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"ACC001\",\n  \"amount\": 5000.00,\n  \"transactionType\": \"Debit\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/transactions/process",
+              "host": ["{{base_url}}"],
+              "path": ["api", "transactions", "process"]
+            },
+            "description": "Process a debit transaction (withdraw money from account)"
+          },
+          "response": []
+        },
+        {
+          "name": "Process Large Transaction (KYC Test)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"ACC002\",\n  \"amount\": 75000.00,\n  \"transactionType\": \"Credit\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/transactions/process",
+              "host": ["{{base_url}}"],
+              "path": ["api", "transactions", "process"]
+            },
+            "description": "Test KYC validation - should fail if KYC status is Pending and amount > 50,000"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Transaction Logs",
+      "item": [
+        {
+          "name": "Get All Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/logs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "logs"]
+            },
+            "description": "Retrieve all transaction logs"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Logs by Account",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/logs/account/ACC001",
+              "host": ["{{base_url}}"],
+              "path": ["api", "logs", "account", "ACC001"]
+            },
+            "description": "Get transaction logs for a specific account"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Success Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/logs/status/Success",
+              "host": ["{{base_url}}"],
+              "path": ["api", "logs", "status", "Success"]
+            },
+            "description": "Get all successful transaction logs"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Failed Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/logs/status/Failed",
+              "host": ["{{base_url}}"],
+              "path": ["api", "logs", "status", "Failed"]
+            },
+            "description": "Get all failed transaction logs"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
+
